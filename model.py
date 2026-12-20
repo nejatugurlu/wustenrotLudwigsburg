@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from stahlHochbau import ozellikleri_getir  # Kütüphaneyi dahil et
+from kesit_kutuphanesi_guncel import ozellikleri_getir
 
 
 class YapiModeli:
@@ -75,7 +75,7 @@ class YapiModeli:
 
     # Hem i ucu (ilk 6) hem j ucu (son 6) için yan yana birleştir -> Boyut: (N_cubuk, 12)
     self.kesit_bolenler = np.hstack([tek_uc_bolenler, tek_uc_bolenler])
-    np.where(self.kesit_bolenler == 0, 1.0, self.kesit_bolenler)
+    self.kesit_bolenler = np.where(self.kesit_bolenler == 0, 1.0, self.kesit_bolenler)
     # Malzeme özellikleri (Excel'den veya sabit olarak alınabilir)
     self.E = df_cubuk["E"].to_numpy(dtype=float)
     self.G = df_cubuk["G"].to_numpy(dtype=float)
@@ -108,7 +108,7 @@ class YapiModeli:
     tek_uc_bolenler = np.column_stack(
       [self.A, self.A, self.A, self.Wt, wy_efektif, wz_efektif]
     )
-    self.kesit_bolenler = np.hstack([tek_uc_bolenler, tek_uc_bolenler])
+    self.kesit_bolenler = np.where(self.kesit_bolenler == 0, 1.0, self.kesit_bolenler)
 
   def _dof_haritasi_olustur(self):
       """Her çubuğun başlangıç ve bitiş düğümlerine ait 12 global DOF indeksini üretir.
@@ -145,9 +145,6 @@ class YapiModeli:
 
     # Genel çubuklar için yardımcı vektör (Global Z:)
     yardimci = np.tile([0.0, 0.0, 1.0], (self.cubuk_sayisi, 1))
-    # Düşey çubuklar (kolonlar) için yardımcı vektör (Global Y:)
-    yardimci[dusey_mi] = [0.0, 1.0, 0.0]
-    # Genel çubuklar (X-Z veya eğik düzlem kirişleri) için yardımcı vektör: Global Y ([0, 1, 0])
 
     # Bu sayede kirişin yerel z ekseni yukarı (+Z) bakar ve düşey yükler doğrudan My üretir!
     yardimci = np.tile([0.0, 1.0, 0.0], (self.cubuk_sayisi, 1))
