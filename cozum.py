@@ -111,8 +111,7 @@ def sonuclari_excele_yaz(model, U_dugum, R_mesnet, f_cubuk_local, cikti_dosyasi)
       return ""
 
   # Renklendirme uygulanacak sütunları seç (Cubuk_ID hariç tüm gerilme sütunları)
-  gerilme_sutunlari = [col for col in df_sonuc_sigma.columns if col != "Cubuk_ID"]
-
+  gerilme_sutunlari = sigkolon_isimleri
   # Styler nesnesini oluştur
   styler_sigma = df_sonuc_sigma.style.map(gerilme_renklendir, subset=gerilme_sutunlari)
 
