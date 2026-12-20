@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wustenrot-ludwigsburg"
+version = "0.1.0"
+description = "1968 Wüstenrot Ludwigsburg Çelik Yapı FEM/EFEM Analizi"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "openpyxl"]
